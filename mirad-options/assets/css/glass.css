@@ -1,0 +1,28 @@
+.mirad-app.mirad-glass .mirad-nav,
+.mirad-app.mirad-glass .mirad-section,
+.mirad-app.mirad-glass .mirad-savebar,
+.mirad-app.mirad-glass .mirad-repeater__row {
+	background: var(--mirad-surface-strong);
+	border-color: var(--mirad-glass-border);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	.mirad-app.mirad-glass .mirad-nav,
+	.mirad-app.mirad-glass .mirad-section,
+	.mirad-app.mirad-glass .mirad-savebar {
+		background: var(--mirad-surface);
+		-webkit-backdrop-filter: blur(var(--mirad-glass-blur)) saturate(var(--mirad-glass-saturate));
+		backdrop-filter: blur(var(--mirad-glass-blur)) saturate(var(--mirad-glass-saturate));
+	}
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+	.mirad-app.mirad-glass .mirad-nav,
+	.mirad-app.mirad-glass .mirad-section,
+	.mirad-app.mirad-glass .mirad-savebar,
+	.mirad-app.mirad-glass .mirad-repeater__row {
+		background: var(--mirad-surface-strong);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+}

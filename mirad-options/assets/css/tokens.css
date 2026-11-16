@@ -1,0 +1,90 @@
+.mirad-app {
+	--mirad-brand: #0063ba;
+	--mirad-brand-hover: #00529b;
+	--mirad-brand-active: #003f77;
+	--mirad-brand-soft: rgba(0, 99, 186, .1);
+	--mirad-brand-ring: rgba(0, 99, 186, .35);
+	--mirad-on-brand: #ffffff;
+
+	--mirad-success: #22a55b;
+	--mirad-warning: #e59a0f;
+	--mirad-danger: #d93a3a;
+	--mirad-info: #2196f3;
+
+	--mirad-text: #1b2a3d;
+	--mirad-text-muted: #6b7a8d;
+	--mirad-border: rgba(20, 40, 70, .10);
+	--mirad-border-strong: rgba(20, 40, 70, .18);
+
+	--mirad-surface: rgba(255, 255, 255, .62);
+	--mirad-surface-strong: rgba(255, 255, 255, .86);
+	--mirad-surface-solid: #f7fafd;
+	--mirad-glass-border: rgba(255, 255, 255, .55);
+	--mirad-glass-blur: 16px;
+	--mirad-glass-saturate: 160%;
+
+	--mirad-shadow-sm: 0 2px 8px rgba(0, 35, 80, .06);
+	--mirad-shadow-md: 0 10px 30px rgba(0, 35, 80, .10);
+	--mirad-shadow-lg: 0 24px 60px rgba(0, 35, 80, .16);
+
+	--mirad-radius-sm: 8px;
+	--mirad-radius-md: 12px;
+	--mirad-radius-lg: 18px;
+	--mirad-radius-pill: 999px;
+
+	--mirad-space-1: 4px;
+	--mirad-space-2: 8px;
+	--mirad-space-3: 12px;
+	--mirad-space-4: 16px;
+	--mirad-space-6: 24px;
+	--mirad-space-8: 32px;
+
+	--mirad-font: "Yekan Bakh VF", "YekanBakh", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+	--mirad-fs-sm: 12.5px;
+	--mirad-fs-md: 14px;
+	--mirad-fs-lg: 16px;
+	--mirad-fs-xl: 20px;
+
+	--mirad-ease: cubic-bezier(.2, .7, .2, 1);
+	--mirad-dur: 180ms;
+}
+
+.mirad-app[data-theme="dark"] {
+	--mirad-text: #e8eef6;
+	--mirad-text-muted: #9fb0c4;
+	--mirad-border: rgba(200, 220, 255, .12);
+	--mirad-border-strong: rgba(200, 220, 255, .22);
+
+	--mirad-surface: rgba(18, 28, 44, .62);
+	--mirad-surface-strong: rgba(16, 25, 40, .88);
+	--mirad-surface-solid: #132033;
+	--mirad-glass-border: rgba(160, 190, 230, .18);
+	--mirad-shadow-sm: 0 2px 8px rgba(0, 0, 0, .24);
+	--mirad-shadow-md: 0 10px 30px rgba(0, 0, 0, .38);
+	--mirad-shadow-lg: 0 24px 60px rgba(0, 0, 0, .5);
+}
+
+@media (prefers-color-scheme: dark) {
+	.mirad-app[data-theme="auto"] {
+		--mirad-text: #e8eef6;
+		--mirad-text-muted: #9fb0c4;
+		--mirad-border: rgba(200, 220, 255, .12);
+		--mirad-border-strong: rgba(200, 220, 255, .22);
+		--mirad-surface: rgba(18, 28, 44, .62);
+		--mirad-surface-strong: rgba(16, 25, 40, .88);
+		--mirad-surface-solid: #132033;
+		--mirad-glass-border: rgba(160, 190, 230, .18);
+		--mirad-shadow-sm: 0 2px 8px rgba(0, 0, 0, .24);
+		--mirad-shadow-md: 0 10px 30px rgba(0, 0, 0, .38);
+		--mirad-shadow-lg: 0 24px 60px rgba(0, 0, 0, .5);
+	}
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+	.mirad-app {
+		--mirad-brand-hover: color-mix(in srgb, var(--mirad-brand), #000 12%);
+		--mirad-brand-active: color-mix(in srgb, var(--mirad-brand), #000 22%);
+		--mirad-brand-soft: color-mix(in srgb, var(--mirad-brand) 12%, transparent);
+		--mirad-brand-ring: color-mix(in srgb, var(--mirad-brand) 35%, transparent);
+	}
+}
