@@ -123,13 +123,7 @@ final class Select extends AbstractField {
 			$options
 		);
 
-		return '<div class="mirad-select-wrap">'
-			. $select
-			. '<span class="mirad-select__arrows" aria-hidden="true">'
-			. Icons::get( 'arrow-down', 'mirad-select__arrow mirad-select__arrow--down' )
-			. Icons::get( 'arrow-up', 'mirad-select__arrow mirad-select__arrow--up' )
-			. '</span>'
-			. '</div>';
+		return $select;
 	}
 
 	/**

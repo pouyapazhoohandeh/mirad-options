@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Test Plugin — Mirad Options Demo
  * Description: A very simple support modal built with the Mirad Options framework.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 6.5
  * Requires PHP: 8.0
  * Author: Pouya PZH
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TEST_PLUGIN_VERSION', '1.2.0' );
+define( 'TEST_PLUGIN_VERSION', '1.2.1' );
 define( 'TEST_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'TEST_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 

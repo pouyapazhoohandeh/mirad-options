@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Mirad Options
  * Description: A lightweight, secure and multilingual settings panel framework for WordPress.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires PHP: 8.0
  * Requires at least: 6.5
  * License: GPL-2.0-or-later
@@ -17,7 +17,7 @@ $GLOBALS['mirad_options_registry'] = isset( $GLOBALS['mirad_options_registry'] )
 	? $GLOBALS['mirad_options_registry']
 	: array();
 
-$GLOBALS['mirad_options_registry']['1.2.0'] = __DIR__;
+$GLOBALS['mirad_options_registry']['1.2.1'] = __DIR__;
 
 if ( ! function_exists( 'mirad_options_bootstrap' ) ) {
 	/**

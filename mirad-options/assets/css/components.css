@@ -329,45 +329,6 @@
 	padding-inline-end: 40px;
 }
 
-.mirad-select-wrap {
-	position: relative;
-}
-
-.mirad-select__arrows {
-	position: absolute;
-	inset-block-start: 50%;
-	inset-inline-end: 13px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 18px;
-	height: 18px;
-	transform: translateY(-50%);
-	color: var(--mirad-text-muted);
-	pointer-events: none;
-}
-
-.mirad-select__arrow {
-	width: 18px;
-	height: 18px;
-}
-
-.mirad-select__arrow--up {
-	display: none;
-}
-
-.mirad-select-wrap:focus-within .mirad-select__arrow--down {
-	display: none;
-}
-
-.mirad-select-wrap:focus-within .mirad-select__arrow--up {
-	display: block;
-}
-
-.mirad-select-wrap:focus-within .mirad-select__arrows {
-	color: var(--mirad-brand);
-}
-
 /* Multiple select: collapsible checkbox panel (works without JS too). */
 .mirad-multiselect {
 	position: relative;
