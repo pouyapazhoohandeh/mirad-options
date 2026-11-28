@@ -312,7 +312,40 @@ final class SaveController {
 	private static function dependency_met( AbstractField $field, array $effective ): bool {
 		$dependency = $field->arg( 'dependency', array() );
 
-		if ( ! is_array( $dependency ) || empty( $dependency['field'] ) ) {
+		if ( ! is_array( $dependency ) || empty( $dependency ) ) {
+			return true;
+		}
+
+		if ( isset( $dependency['conditions'] ) && is_array( $dependency['conditions'] ) ) {
+			$relation = isset( $dependency['relation'] ) && 'any' === $dependency['relation'] ? 'any' : 'all';
+			$results  = array();
+
+			foreach ( $dependency['conditions'] as $condition ) {
+				if ( is_array( $condition ) ) {
+					$results[] = self::single_dependency_met( $condition, $effective );
+				}
+			}
+
+			if ( empty( $results ) ) {
+				return true;
+			}
+
+			return 'any' === $relation
+				? in_array( true, $results, true )
+				: ! in_array( false, $results, true );
+		}
+
+		return self::single_dependency_met( $dependency, $effective );
+	}
+
+	/**
+	 * Evaluate one dependency condition.
+	 *
+	 * @param array<string, mixed> $dependency Dependency condition.
+	 * @param array<string, mixed> $effective  Effective values.
+	 */
+	private static function single_dependency_met( array $dependency, array $effective ): bool {
+		if ( empty( $dependency['field'] ) ) {
 			return true;
 		}
 

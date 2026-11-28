@@ -75,7 +75,11 @@ final class Renderer {
 	 */
 	public static function field( AbstractField $field, $value, string $name, string $context = '' ): string {
 		if ( ! $field->is_data_field() ) {
-			return '<div class="mirad-field mirad-field--nondata" data-type="' . esc_attr( $field->field_type() ) . '">'
+			$dependency = $field->arg( 'dependency', array() );
+			$dep_attr   = ! empty( $dependency ) ? ' data-dependency="' . esc_attr( (string) wp_json_encode( $dependency ) ) . '"' : '';
+			$id_attr    = '' !== $field->id() ? ' data-field-id="' . esc_attr( $field->id() ) . '"' : '';
+
+			return '<div class="mirad-field mirad-field--nondata" data-type="' . esc_attr( $field->field_type() ) . '"' . $dep_attr . $id_attr . '>'
 				. $field->render( $value, $name )
 				. '</div>';
 		}

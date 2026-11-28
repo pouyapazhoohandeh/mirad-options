@@ -106,9 +106,9 @@
 	width: 44px;
 	height: 44px;
 	border-radius: var(--mirad-radius-md);
-	object-fit: cover;
+	object-fit: contain;
 	box-shadow: var(--mirad-shadow-sm);
-	background: var(--mirad-surface-strong);
+	background: transparent;
 }
 
 .mirad-header__logo--fallback {

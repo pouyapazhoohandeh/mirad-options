@@ -327,6 +327,22 @@
 	appearance: none;
 	-webkit-appearance: none;
 	padding-inline-end: 40px;
+	color-scheme: light;
+}
+
+.mirad-app .mirad-select option,
+.mirad-app .mirad-select optgroup {
+	color: #1b2a3d;
+	background-color: #ffffff;
+}
+
+.mirad-app .mirad-select option:checked {
+	color: #0063ba;
+	background-color: #eef3f9;
+}
+
+.mirad-app .mirad-select option:disabled {
+	color: #8c8f94;
 }
 
 /* Multiple select: collapsible checkbox panel (works without JS too). */

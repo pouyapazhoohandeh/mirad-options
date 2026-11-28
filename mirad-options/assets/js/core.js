@@ -480,6 +480,45 @@
 			return sections.length ? sections[0].dataset.section : '';
 		}
 
+		function sourceValue(fieldId) {
+			var source = app.querySelector('.mirad-field[data-field-id="' + fieldId + '"]');
+
+			return source ? readFieldValue(source) : null;
+		}
+
+		function singleDependencyMet(dependency) {
+			if (!dependency || !dependency.field) {
+				return true;
+			}
+
+			var actual = sourceValue(dependency.field);
+
+			if (actual === null) {
+				return true;
+			}
+
+			return dependencyMet(actual, dependency.operator || '==', dependency.value);
+		}
+
+		function dependencyGroupMet(dependency) {
+			if (!dependency) {
+				return true;
+			}
+
+			if (Array.isArray(dependency.conditions)) {
+				var results = dependency.conditions.map(singleDependencyMet);
+				var relation = dependency.relation === 'any' ? 'any' : 'all';
+
+				if (!results.length) {
+					return true;
+				}
+
+				return relation === 'any' ? results.indexOf(true) !== -1 : results.indexOf(false) === -1;
+			}
+
+			return singleDependencyMet(dependency);
+		}
+
 		function applyDependencies() {
 			app.querySelectorAll('.mirad-section__fields > .mirad-field[data-dependency]').forEach(function (field) {
 				var dependency;
@@ -490,17 +529,7 @@
 					return;
 				}
 
-				if (!dependency || !dependency.field) {
-					return;
-				}
-
-				var source = app.querySelector('.mirad-field[data-field-id="' + dependency.field + '"]');
-
-				if (!source) {
-					return;
-				}
-
-				var met = dependencyMet(readFieldValue(source), dependency.operator || '==', dependency.value);
+				var met = dependencyGroupMet(dependency);
 
 				field.classList.toggle('is-hidden', !met);
 				field.setAttribute('aria-hidden', met ? 'false' : 'true');
